@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | NIT Durgapur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <h1>Academic Leaderboard</h1>
+
+
+
+    <div class="search-container">
+        <form method="POST" action="/" class="input-group">
+            <input type="text" name="student_name" placeholder="Search Name or Roll No..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if error %}
+        <div class="search-container" style="border-left: 5px solid #ef4444;">
+            <p style="color: #ef4444; margin: 0;">{{ error }}</p>
+        </div>
+    {% endif %}
+
+    <div class="results-grid">
+        {% if results %}
+            {% for student in results %}
+            <div class="result-card">
+
+                {% if student['overall_rank'] %}
+                    <div class="rank-label">Overall Rank: #{{ student['overall_rank'] }}</div>
+                {% elif is_ranking %}
+                    <div class="rank-label">Rank: #{{ loop.index }}</div>
+                {% endif %}
+
+                <h3 style="margin: 0 0 10px 0;">{{ student['Name'] }}</h3>
+                <p style="color: var(--text-muted); margin: 5px 0;">Roll No: {{ student['Roll_No'] }}</p>
+
+                <div style="margin: 15px 0;">
+                    <span class="gpa-badge">SGPA: {{ student['SGPA'] }}</span>
+                    <span class="gpa-badge">CGPA: {{ student['CGPA'] }}</span>
+                </div>
+
+                <p class="status-passed">Status: {{ student['Remarks'] }}</p>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="nav-menu">
+        <a href="/rankings?category=overall_cgpa" class="nav-btn" style="border-color: var(--accent-success);">🏆 CGPA Rank</a>
+    </div>
+
+</body>
+</html>
